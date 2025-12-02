@@ -1,0 +1,59 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "../pages/Home";
+import PostService from "../pages/PostService";
+import Bids from "../pages/Bids";
+import Profile from "../pages/Profile";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
+import Navbar from "../components/Navbar";
+import ProtectedRoute from "./ProtectedRoute";
+import SeekerDashboard from "../pages/seeker/SeekerDashboard";
+import CompanyDashboard from "../pages/company/CompanyDashboard";
+
+function AppRouter() {
+  return (
+    <Router>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/post-service" element={<PostService />} />
+        <Route path="/post-request" element={<PostService />} />
+        <Route path="/bids" element={<Bids />} />
+
+        {/* Profile — any logged-in user */}
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute allowed={["company", "seeker"]}>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* 🧭 Role-based dashboards */}
+        <Route
+          path="/seeker-dashboard"
+          element={
+            <ProtectedRoute allowed={["seeker"]}>
+              <SeekerDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/company-dashboard"
+          element={
+            <ProtectedRoute allowed={["company"]}>
+              <CompanyDashboard />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </Router>
+  );
+}
+
+export default AppRouter;
